@@ -5,7 +5,7 @@ const API = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\
 async function api(path, options) {
   let res;
   try { res = await fetch(API + path, options); }
-  catch { throw new Error("Backend connect aagala. Backend run aaguthaa, VITE_API_URL / FRONTEND_URL sariyaa nu paarunga."); }
+  catch { throw new Error("Backend  not connected.check your code "); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
   return data;
@@ -34,7 +34,7 @@ export default function App() {
     const file = e.target.files[0];
     e.target.value = "";
     if (!file) return;
-    run("Document-a padikkuthu...", async () => {
+    run("Document Added...", async () => {
       const body = new FormData();
       body.append("file", file);
       const doc = await api("/api/upload", { method: "POST", body });
@@ -42,7 +42,7 @@ export default function App() {
     });
   }
 
-  const remove = (doc) => run("Delete aaguthu...", async () => {
+  const remove = (doc) => run("Delete ...", async () => {
     await api(`/api/documents/${doc.id}?chunks=${doc.chunks}`, { method: "DELETE" });
     setDocs((d) => d.filter((x) => x.id !== doc.id));
   });
@@ -51,7 +51,7 @@ export default function App() {
     e.preventDefault();
     const q = question.trim();
     if (!q || busy) return;
-    run("Answer thedu-thu...", async () => {
+    run("Analyzing...", async () => {
       const data = await api("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -75,14 +75,14 @@ export default function App() {
           {docs.map((d) => (
             <li key={d.id} className="flex justify-between gap-2 text-sm">
               <span className="break-all">{d.name}</span>
-              <button onClick={() => remove(d)} disabled={!!busy} className="underline">Delete</button>
+              <button onClick={() => remove(d)} disabled={!!busy} className="shrink-0 self-start rounded bg-red-600 px-3 py-1 text-xs text-white hover:bg-red-700 disabled:opacity-40">Delete</button>
             </li>
           ))}
         </ul>
       </aside>
-      <main className="flex flex-1 flex-col justify-center p-5 max-w-4xl mx-auto">
+      <main className="flex flex-1 flex-col  p-5 max-w-4xl mx-auto">
         <div className="flex-1 space-y-6 pb-4">
-          {!messages.length && <p className="text-slate-60  text-xl italic font-normal  ">{docs.length ? "Ask Your Question" : "Start panna oru document upload pannunga."}</p>}
+          {!messages.length && <p className="text-slate-60 text-xl italic font-normal  ">{docs.length ? "Ask Your Question" : " Upload Document "}</p>}
           {messages.map((m, i) => (
             <article key={i}>
               <p className="ml-auto w-fit rounded-lg bg-teal-800 px-4 py-2 text-white">{m.q}</p>
@@ -100,7 +100,7 @@ export default function App() {
         {error && <p role="alert" className="mb-2 rounded bg-red-100 p-3 text-red-800 break-words">{error}</p>}
         <form onSubmit={ask} className="sticky bottom-0 flex gap-2 bg-slate-50 py-2">
           <input value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={2000} aria-label="Question" placeholder="type Question" className="min-w-0 flex-1 rounded border border-slate-3000 bg-white px-3 py-2" />
-          <button disabled={!!busy || !docs.length} className="rounded bg-[#021C52] px-5 py-2 text-white disabled:opacity-40">Ask</button>
+          <button disabled={!!busy || !docs.length} className="rounded bg-[#021C52] hover:bg-[#111428] px-5 py-2 text-white disabled:opacity-40 hover:text-[#06893F]">Ask</button>
         </form>
       </main>
     </div>
