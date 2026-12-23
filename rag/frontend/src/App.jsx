@@ -64,9 +64,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 md:flex">
-      <aside className="bg-teal-950 text-teal-50 p-5 md:w-72 md:shrink-0">
-        <h1 className="text-xl font-semibold mb-4">Ask your documents</h1>
-        <label className="block cursor-pointer rounded border border-dashed border-teal-400 p-4 text-center focus-within:ring-2">
+      <aside className="bg-[#021C52] text-teal-50 p-5 md:w-72 md:shrink-0">
+        <h1 className="text-xl font-semibold mb-5"> 
+          Ask your documents</h1>
+        <label className="block cursor-pointer rounded border border-dashed border-teal-400 p-6 text-center focus-within:ring-2">
           Upload PDF, DOCX or TXT
           <input type="file" accept=".pdf,.docx,.txt" className="sr-only" onChange={addFile} disabled={!!busy} />
         </label>
@@ -79,9 +80,9 @@ export default function App() {
           ))}
         </ul>
       </aside>
-      <main className="flex flex-1 flex-col p-5 max-w-3xl mx-auto">
+      <main className="flex flex-1 flex-col justify-center p-5 max-w-4xl mx-auto">
         <div className="flex-1 space-y-6 pb-4">
-          {!messages.length && <p className="text-slate-600">{docs.length ? "Unga document pathi oru question kelunga." : "Start panna oru document upload pannunga."}</p>}
+          {!messages.length && <p className="text-slate-60  text-xl italic font-normal  ">{docs.length ? "Ask Your Question" : "Start panna oru document upload pannunga."}</p>}
           {messages.map((m, i) => (
             <article key={i}>
               <p className="ml-auto w-fit rounded-lg bg-teal-800 px-4 py-2 text-white">{m.q}</p>
@@ -98,8 +99,8 @@ export default function App() {
         {busy && <p role="status" className="mb-2 text-teal-800">{busy}</p>}
         {error && <p role="alert" className="mb-2 rounded bg-red-100 p-3 text-red-800 break-words">{error}</p>}
         <form onSubmit={ask} className="sticky bottom-0 flex gap-2 bg-slate-50 py-2">
-          <input value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={2000} aria-label="Question" placeholder="Question type pannunga" className="min-w-0 flex-1 rounded border border-slate-300 bg-white px-3 py-2" />
-          <button disabled={!!busy || !docs.length} className="rounded bg-teal-800 px-5 py-2 text-white disabled:opacity-40">Ask</button>
+          <input value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={2000} aria-label="Question" placeholder="type Question" className="min-w-0 flex-1 rounded border border-slate-3000 bg-white px-3 py-2" />
+          <button disabled={!!busy || !docs.length} className="rounded bg-[#021C52] px-5 py-2 text-white disabled:opacity-40">Ask</button>
         </form>
       </main>
     </div>
